@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The +1 Pushup Challenge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121216',
+            card: '#18181f',
+            border: '#272732',
+            volt: '#ccff00',
+            ember: '#ff4d2d',
+          },
+          animation: {
+            'pop': 'pop 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+          keyframes: {
+            pop: {
+              '0%': { transform: 'scale(0.96)' },
+              '65%': { transform: 'scale(1.015)' },
+              '100%': { transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Built-in fallback styles so layout, buttons, inputs, and modals remain crisp and clickable even without external CDNs */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .flex {
+      display: flex;
+    }
+    .grid {
+      display: grid;
+    }
+    .grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .flex-col {
+      flex-direction: column;
+    }
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+    .items-center {
+      align-items: center;
+    }
+    .items-start {
+      align-items: flex-start;
+    }
+    .justify-between {
+      justify-content: space-between;
+    }
+    .justify-center {
+      justify-content: center;
+    }
+    .justify-end {
+      justify-content: flex-end;
+    }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .whitespace-nowrap {
+      white-space: nowrap;
+    }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .bg-grid {
+      background-color: #09090b;
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+    header.sticky {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(9, 9, 11, 0.92);
+      border-bottom: 1px solid #272732;
+    }
+    header .max-w-3xl {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    main {
+      flex: 1 1 auto;
+      max-width: 48rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+    button, input, select {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    input[type="text"], input[type="date"], select {
+      cursor: text;
+      width: 100%;
+      background-color: #0e0e12;
+      color: #f4f4f5;
+      border: 1px solid #272732;
+      border-radius: 0.875rem;
+      padding: 0.7rem 0.9rem;
+    }
+    select {
+      cursor: pointer;
+    }
+    button {
+      border: 1px solid #272732;
+      background-color: #18181f;
+      color: #f4f4f5;
+      border-radius: 0.875rem;
+      padding: 0.65rem 0.9rem;
+      font-weight: 700;
+    }
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #modal-box {
+      background-color: #18181f;
+      border: 1px solid #272732;
+      border-radius: 1.5rem;
+      max-width: 28rem;
+      width: 100%;
+      padding: 1.5rem;
+    }
+    #toast-container {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: 92%;
+      max-width: 28rem;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col antialiased selection:bg-[#ccff00] selection:text-black">
+
+  <!-- Toast Banner Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Modal Dialog -->
+  <div id="modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-box" class="bg-[#18181f] border border-[#272732] rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modal-title" class="text-lg font-extrabold tracking-tight text-white">Modal Title</h3>
+        <button id="btn-modal-close" type="button" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center text-zinc-400 hover:text-white transition" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="text-sm text-zinc-300 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto pr-1"></div>
+      <div id="modal-actions" class="mt-6 flex flex-wrap gap-2.5 justify-end"></div>
+    </div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-[#09090b]/90 backdrop-blur-md border-b border-[#272732]">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#ccff00] text-black font-mono font-black flex items-center justify-center text-sm tracking-tight shrink-0">
+          +1
+        </div>
+        <span class="font-extrabold tracking-tight text-base sm:text-lg text-white truncate">
+          The <span class="text-[#ccff00]">+1</span> Pushup Challenge
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-header-rules" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-200 transition">
+          Rules
+        </button>
+        <button id="btn-header-leave" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-400 hover:text-white transition">
+          Leave
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-10">
+
+    <!-- Loading View -->
+    <div id="view-loading" class="flex flex-col items-center justify-center py-24 text-center">
+      <div class="w-10 h-10 border-4 border-zinc-800 border-t-[#ccff00] rounded-full animate-spin mb-4"></div>
+      <p class="text-sm font-medium text-zinc-400">Connecting to Realtime Database...</p>
+    </div>
+
+    <script>
+      // Immediate 600ms emergency fallback so the spinner never blocks the UI
+      (function () {
+        function emergencyUnlockView() {
+          var loadingEl = document.getElementById('view-loading');
+          var lobbyEl = document.getElementById('view-lobby');
+          var dashEl = document.getElementById('view-dashboard');
+          if (!loadingEl || loadingEl.classList.contains('hidden')) return;
+          var dashVisible = dashEl && !dashEl.classList.contains('hidden');
+          loadingEl.classList.add('hidden');
+          if (!dashVisible && lobbyEl) {
+            lobbyEl.classList.remove('hidden');
+          }
+        }
+        window.addEventListener('error', emergencyUnlockView);
+        window.addEventListener('unhandledrejection', emergencyUnlockView);
+        setTimeout(emergencyUnlockView, 600);
+      })();
+    </script>
+
+    <!-- Lobby / Create / Join View -->
+    <section id="view-lobby" class="hidden space-y-6 animate-pop">
+      <!-- Hero Card (no visible live date badge) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#18181f] via-[#14141a] to-[#0e0e12] border border-[#272732] p-6 sm:p-8 shadow-xl">
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+          Day 1 is <span class="text-[#ccff00]">1 pushup.</span><br/>
+          Day 365 is <span class="text-[#ff4d2d]">365.</span>
+        </h1>
+
+        <div class="grid grid-cols-3 gap-2.5 mt-6">
+          <div class="bg-black/40 border border-zinc-800/90 rounded-2xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Day 1</div>
+            <div class="text-base sm:text-lg font-mono font-extrabold text-white mt-0.5">1</div>
+          </div>
+          <div class="bg-black/40 border border-zinc-800/90 rounded-2xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Day 183</div>
+            <div class="text-base sm:text-lg font-mono font-extrabold text-[#ccff00] mt-0.5">16,836</div>
+          </div>
+          <div class="bg-black/40 border border-zinc-800/90 rounded-2xl p-3">
+            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Day 365</div>
+            <div class="text-base sm:text-lg font-mono font-extrabold text-[#ff4d2d] mt-0.5">66,795</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Name Input -->
+      <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5 sm:p-6">
+        <label for="input-display-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
+          Name
+        </label>
+        <input
+          id="input-display-name"
+          type="text"
+          maxlength="20"
+          placeholder="Your name"
+          class="w-full px-4 py-3.5 rounded-2xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-white font-semibold placeholder-zinc-600 transition"
+        />
+        <p id="error-display-name" class="hidden mt-2 text-xs font-semibold text-[#ff4d2d]"></p>
+      </div>
+
+      <!-- Vertical Stack: Join Party ABOVE Create Party -->
+      <div class="flex flex-col gap-4">
+        <!-- Join Party Card -->
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl font-extrabold text-white mb-4">Join Party</h2>
+
+            <div>
+              <label for="input-join-code" class="block text-xs font-medium text-zinc-400 mb-1.5">Party Code</label>
+              <input
+                id="input-join-code"
+                type="text"
+                maxlength="6"
+                placeholder="ABC123"
+                class="w-full px-4 py-4 rounded-2xl bg-[#0e0e12] border border-zinc-800 focus:border-sky-400 focus:outline-none text-center font-mono text-2xl font-black tracking-[0.25em] uppercase text-white placeholder-zinc-700"
+              />
+            </div>
+
+            <!-- Saved / Recent Parties -->
+            <div id="recent-parties-wrap" class="hidden mt-5 pt-4 border-t border-zinc-800/80">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Recent Parties</span>
+              <div id="recent-parties-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <button
+            id="btn-join-party"
+            type="button"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 active:scale-[0.98] text-white font-extrabold text-sm tracking-wide transition"
+          >
+            Join Party
+          </button>
+        </div>
+
+        <!-- Create Party Card -->
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl font-extrabold text-white mb-4">Create Party</h2>
+
+            <div class="space-y-3.5">
+              <div>
+                <label for="input-party-name" class="block text-xs font-medium text-zinc-400 mb-1">Party Name</label>
+                <input
+                  id="input-party-name"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Squad name"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-sm text-white placeholder-zinc-600"
+                />
+                <p id="error-party-name" class="hidden mt-1.5 text-xs font-semibold text-[#ff4d2d]"></p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="input-start-date" class="block text-xs font-medium text-zinc-400 mb-1">Start Date</label>
+                  <input
+                    id="input-start-date"
+                    type="date"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-xs text-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label for="input-party-mode" class="block text-xs font-medium text-zinc-400 mb-1">Mode</label>
+                  <select
+                    id="input-party-mode"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-xs text-white font-semibold"
+                  >
+                    <option value="strict">Strict Elimination</option>
+                    <option value="casual">Casual</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="input-party-stakes" class="block text-xs font-medium text-zinc-400 mb-1">Stakes</label>
+                <input
+                  id="input-party-stakes"
+                  type="text"
+                  maxlength="50"
+                  placeholder="Optional"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-xs text-white placeholder-zinc-600"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="btn-create-party"
+            type="button"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-[#ccff00] hover:bg-[#d8ff33] active:scale-[0.98] text-black font-extrabold text-sm tracking-wide transition shadow-[0_4px_20px_rgba(204,255,0,0.2)]"
+          >
+            Create Party
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Party Dashboard View -->
+    <section id="view-dashboard" class="hidden space-y-5 animate-pop">
+
+      <!-- Party Header Banner (Minimal: 6-char party code badge instead of mode pill) -->
+      <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 id="dash-party-name" class="text-xl font-black text-white tracking-tight">Party Name</h1>
+            <span id="dash-party-code-badge" class="px-2.5 py-0.5 rounded-full font-mono text-xs font-black tracking-wider bg-[#ccff00]/15 text-[#ccff00] border border-[#ccff00]/30">
+              ------
+            </span>
+          </div>
+          <p id="dash-party-stakes" class="text-xs text-zinc-400 mt-1">Stakes: First person out buys dinner</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
+          <button id="btn-banner-joined" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-bold transition active:scale-95">
+            See Who Joined (<span id="banner-joined-count">1</span>)
+          </button>
+          <button id="btn-share-invite" type="button" class="px-3.5 py-2 rounded-xl bg-[#ccff00] hover:bg-[#d8ff33] text-black text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+            <span>Share Code &amp; Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Short labels so nothing clips on mobile) -->
+      <div class="grid grid-cols-4 gap-1 p-1.5 rounded-2xl bg-[#121216] border border-[#272732]">
+        <button id="tab-btn-tracker" type="button" class="py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#ccff00] text-black shadow whitespace-nowrap">
+          Today
+        </button>
+        <button id="tab-btn-chat" type="button" class="py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-zinc-400 hover:text-white whitespace-nowrap flex items-center justify-center gap-1">
+          <span>Chat</span>
+          <span id="tab-chat-badge" class="hidden px-1.5 py-0.2 rounded-full bg-[#ccff00] text-black text-[10px] font-mono font-black">0</span>
+        </button>
+        <button id="tab-btn-leaderboard" type="button" class="py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-zinc-400 hover:text-white whitespace-nowrap">
+          Players
+        </button>
+        <button id="tab-btn-milestones" type="button" class="py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-zinc-400 hover:text-white whitespace-nowrap">
+          Roadmap
+        </button>
+      </div>
+
+      <!-- TAB 1: TODAY'S CHALLENGE -->
+      <div id="tab-tracker" class="space-y-4">
+        <!-- Waiting Room View -->
+        <div id="prestart-waiting-card" class="hidden rounded-3xl bg-gradient-to-br from-[#18181f] via-[#14141c] to-[#0f0f15] border border-amber-400/35 p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-mono font-bold uppercase">
+            <span>Waiting Room • Starts <span id="waiting-start-date-label"></span></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            Challenge starts on <span id="waiting-start-date-heading" class="text-[#ccff00]"></span> — Waiting for everyone to join
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+            You're in the party lobby (<span id="waiting-days-left" class="text-white font-semibold">0 days left</span>). Rep logging unlocks automatically once today's local date reaches <span id="waiting-start-date-inline" class="text-white font-semibold"></span>.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btn-waiting-invite" type="button" class="px-4 py-3 rounded-2xl bg-[#ccff00] hover:bg-[#d8ff33] text-black font-extrabold text-xs sm:text-sm transition active:scale-95">
+              Invite Friends to Lobby
+            </button>
+            <button id="btn-waiting-joined" type="button" class="px-4 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm transition">
+              See Who Joined (<span id="waiting-joined-count">1</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Challenge Tracker Body -->
+        <div id="active-tracker-body" class="space-y-4">
+          <div class="bg-[#18181f] border border-[#272732] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-black text-white">Day <span id="selected-day-num">1</span></span>
+                <span id="selected-day-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#ccff00]/15 text-[#ccff00]">Today</span>
+                <span id="live-today-calendar" class="text-[11px] text-zinc-400 font-medium truncate"></span>
+              </div>
+              <div id="selected-day-date" class="text-[11px] font-mono text-zinc-500 mt-0.5"></div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-jump-today" type="button" class="hidden px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-[#ccff00] transition">
+                Today (D<span id="jump-today-num">1</span>)
+              </button>
+              <button id="btn-prev-day" type="button" title="Previous day" class="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-300 font-bold active:scale-90 transition">
+                ‹
+              </button>
+              <button id="btn-next-day" type="button" title="Next day" class="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-300 font-bold active:scale-90 transition">
+                ›
+              </button>
+            </div>
+          </div>
+
+          <div id="eliminated-banner" class="hidden rounded-2xl bg-[#ff4d2d]/15 border border-[#ff4d2d]/40 p-4 flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-black uppercase tracking-wider text-[#ff4d2d]">Eliminated in Strict Mode</div>
+              <p class="text-xs text-zinc-300 mt-1">
+                An earlier day was missed in Strict Elimination mode. You can still log reps or use a Buy-Back / switch to Casual mode.
+              </p>
+            </div>
+            <button id="btn-buy-back" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#ff4d2d] text-white text-xs font-bold hover:opacity-90 transition">
+              Buy-Back
+            </button>
+          </div>
+
+          <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden">
+            <div id="complete-glow" class="hidden absolute inset-0 bg-gradient-to-b from-[#ccff00]/10 to-transparent pointer-events-none"></div>
+
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center my-2">
+              <svg class="w-full h-full" viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="96" stroke="#272732" stroke-width="14" fill="transparent" />
+                <circle
+                  id="rep-progress-circle"
+                  class="progress-ring-circle"
+                  cx="110"
+                  cy="110"
+                  r="96"
+                  stroke="#ccff00"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  fill="transparent"
+                  stroke-dasharray="603.19"
+                  stroke-dashoffset="603.19"
+                />
+              </svg>
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-zinc-400">Logged</span>
+                <div class="flex items-baseline gap-1 mt-0.5">
+                  <span id="reps-logged-display" class="text-4xl sm:text-5xl font-mono font-black text-white">0</span>
+                  <span class="text-lg font-mono font-bold text-zinc-500">/<span id="reps-target-display">1</span></span>
+                </div>
+                <span id="reps-remaining-label" class="mt-1.5 text-xs font-semibold text-zinc-400">1 rep left</span>
+              </div>
+            </div>
+
+            <div class="w-full max-w-md mt-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2.5">Log a Set</div>
+              <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                <button type="button" data-add-reps="1" class="btn-add-reps py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 active:scale-95 font-mono font-extrabold text-base text-white transition">+1</button>
+                <button type="button" data-add-reps="5" class="btn-add-reps py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 active:scale-95 font-mono font-extrabold text-base text-white transition">+5</button>
+                <button type="button" data-add-reps="10" class="btn-add-reps py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 active:scale-95 font-mono font-extrabold text-base text-white transition">+10</button>
+                <button type="button" data-add-reps="25" class="btn-add-reps py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 active:scale-95 font-mono font-extrabold text-base text-white transition">+25</button>
+              </div>
+
+              <div class="mt-3 flex gap-2.5">
+                <button
+                  id="btn-complete-day"
+                  type="button"
+                  class="flex-1 py-4 px-5 rounded-2xl bg-[#ccff00] hover:bg-[#d8ff33] active:scale-[0.98] text-black font-black text-sm sm:text-base tracking-wide transition shadow-[0_4px_24px_rgba(204,255,0,0.22)] flex items-center justify-center gap-2"
+                >
+                  <span>Complete Day (+<span id="btn-complete-count">1</span>)</span>
+                </button>
+                <button
+                  id="btn-reset-day"
+                  type="button"
+                  title="Reset this day's count to 0"
+                  class="px-4 py-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-bold transition active:scale-95"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#18181f] border border-[#272732] rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-zinc-300">Pacing Tip for Day <span id="strategy-day">1</span></div>
+              <p id="strategy-tip" class="text-xs text-zinc-400 mt-0.5">Clean chest-to-floor form for all 1 rep.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[11px] text-zinc-500 uppercase font-bold">Year %</div>
+              <div id="strategy-pct" class="font-mono text-sm font-extrabold text-[#ccff00]">0.00%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CHAT (72-Hour Auto-Expire) -->
+      <div id="tab-chat" class="hidden space-y-4">
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Chat</h2>
+              <p class="text-[11px] text-zinc-500">Messages automatically expire after 72 hours.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] font-mono font-bold text-zinc-400 shrink-0">
+              72h Auto-Expire
+            </span>
+          </div>
+
+          <div id="chat-messages-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+
+          <form id="chat-message-form" class="flex items-center gap-2 pt-2 border-t border-zinc-800/80">
+            <input
+              id="input-chat-message"
+              type="text"
+              maxlength="240"
+              placeholder="Message your squad..."
+              autocomplete="off"
+              class="flex-1 px-3.5 py-3 rounded-2xl bg-[#0e0e12] border border-zinc-800 focus:border-[#ccff00] focus:outline-none text-xs sm:text-sm text-white placeholder-zinc-600 transition"
+            />
+            <button
+              id="btn-send-chat"
+              type="submit"
+              class="px-4 py-3 rounded-2xl bg-[#ccff00] hover:bg-[#d8ff33] active:scale-[0.98] text-black font-extrabold text-xs sm:text-sm shrink-0 transition"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: PLAYERS -->
+      <div id="tab-leaderboard" class="hidden space-y-4">
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-white">Players</h2>
+            <span id="lb-survivors-count" class="px-2.5 py-1 rounded-xl bg-[#ccff00]/15 text-[#ccff00] font-mono text-xs font-bold">
+              1/1 Alive
+            </span>
+          </div>
+
+          <div id="leaderboard-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 66,795 ROADMAP -->
+      <div id="tab-milestones" class="hidden space-y-4">
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5 sm:p-6">
+          <div class="flex items-baseline justify-between mb-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Your Cumulative Volume</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="ms-total-done" class="text-3xl font-mono font-black text-white">0</span>
+                <span class="text-sm font-mono text-zinc-500">/ 66,795 pushups</span>
+              </div>
+            </div>
+            <span id="ms-total-pct" class="text-lg font-mono font-black text-[#ccff00]">0.0%</span>
+          </div>
+
+          <div class="w-full h-3 rounded-full bg-zinc-900 overflow-hidden mt-3 border border-zinc-800">
+            <div id="ms-progress-bar" class="h-full bg-gradient-to-r from-[#ccff00] to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+            <div class="p-3 rounded-2xl bg-black/40 border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-500 font-semibold">Days Completed</div>
+              <div id="ms-days-done" class="text-lg font-mono font-extrabold text-white mt-0.5">0 / 365</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/40 border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-500 font-semibold">Current Streak</div>
+              <div id="ms-streak" class="text-lg font-mono font-extrabold text-[#ccff00] mt-0.5">0 days</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/40 border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-500 font-semibold">Next Milestone</div>
+              <div id="ms-next-target" class="text-lg font-mono font-extrabold text-white mt-0.5">105</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-black/40 border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-500 font-semibold">Reps Remaining</div>
+              <div id="ms-reps-left" class="text-lg font-mono font-extrabold text-zinc-300 mt-0.5">66,795</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#18181f] border border-[#272732] rounded-3xl p-5 sm:p-6">
+          <h3 class="text-base font-extrabold text-white mb-1">365-Day Roadmap (66,795 Total)</h3>
+          <p class="text-xs text-zinc-400 mb-4">Cumulative target: 66,795 pushups over 365 days.</p>
+          <div id="milestones-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script type="module">
+    let initializeApp = null;
+    let getAuth = null;
+    let signInAnonymously = null;
+    let onAuthStateChanged = null;
+    let getDatabase = null;
+    let ref = null;
+    let set = null;
+    let update = null;
+    let get = null;
+    let onValue = null;
+    let remove = null;
+
+    try {
+      const fbAppMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+      const fbAuthMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+      const fbDbMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js");
+      initializeApp = fbAppMod.initializeApp;
+      getAuth = fbAuthMod.getAuth;
+      signInAnonymously = fbAuthMod.signInAnonymously;
+      onAuthStateChanged = fbAuthMod.onAuthStateChanged;
+      getDatabase = fbDbMod.getDatabase;
+      ref = fbDbMod.ref;
+      set = fbDbMod.set;
+      update = fbDbMod.update;
+      get = fbDbMod.get;
+      onValue = fbDbMod.onValue;
+      remove = fbDbMod.remove;
+    } catch (modErr) {
+      console.warn("Firebase ESM unavailable locally; running in offline/localStorage mode:", modErr);
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkK54g96ySgeej1xB8c2Qbm69qud7YNS8",
+      authDomain: "plus-1-pushup.firebaseapp.com",
+      databaseURL: "https://plus-1-pushup-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "plus-1-pushup",
+      storageBucket: "plus-1-pushup.firebasestorage.app",
+      messagingSenderId: "787726200010",
+      appId: "1:787726200010:web:4845880d58c0e9207d1833",
+      measurementId: "G-8PDNT11VP9"
+    };
+
+    const TOTAL_YEAR_REPS = (365 * 366) / 2;
+    const CHAT_TTL_MS = 72 * 60 * 60 * 1000;
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    const MILESTONES = [
+      { day: 14, reps: 105, title: "Two Weeks In", desc: "105 cumulative reps completed." },
+      { day: 30, reps: 465, title: "First Month", desc: "30 reps on Day 30; 465 cumulative." },
+      { day: 45, reps: 1035, title: "1,000+ Club", desc: "Crossed 1,000 total pushups." },
+      { day: 100, reps: 5050, title: "Triple-Digit Daily", desc: "100 pushups in a single day." },
+      { day: 183, reps: 16836, title: "Halfway Mark", desc: "183 days in—25.2% of yearly volume." },
+      { day: 250, reps: 31375, title: "Heavy Grind", desc: "250 reps/day territory." },
+      { day: 300, reps: 45150, title: "300-Club", desc: "300 pushups in one day." },
+      { day: 365, reps: 66795, title: "66,795 Legend", desc: "All 365 days completed." }
+    ];
+
+    let rtdb = null;
+    let auth = null;
+    let currentUser = null;
+    let startupSettled = false;
+
+    let state = {
+      userName: '',
+      partyCode: null,
+      partyData: null,
+      members: {},
+      messages: [],
+      selectedDay: 1,
+      activeTab: 'tracker',
+      userParties: [],
+      unsubParty: null,
+      unsubMembers: null,
+      unsubChats: null,
+      initializedDayForParty: null
+    };
+
+    function readLocalDB() {
+      try {
+        return JSON.parse(localStorage.getItem('plus1_pushup_rtdb_fallback_v1') || '{"parties":{},"members":{},"chats":{},"profile":{}}');
+      } catch (e) {
+        return { parties: {}, members: {}, chats: {}, profile: {} };
+      }
+    }
+
+    function writeLocalDB(dbObj) {
+      try {
+        localStorage.setItem('plus1_pushup_rtdb_fallback_v1', JSON.stringify(dbObj));
+      } catch (e) {
+        console.warn("Local storage write warning:", e);
+      }
+    }
+
+    const BLOCKED_TERMS = [
+      'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'cunt', 'dick', 'cock', 'pussy',
+      'nigger', 'nigga', 'faggot', 'fag', 'retard', 'slut', 'whore', 'nazi', 'hitler',
+      'rape', 'rapist', 'pedophile', 'pedo', 'porn', 'sex', 'penis', 'vagina', 'boobs',
+      'tits', 'wanker', 'twat', 'prick', 'bellend', 'bollocks', 'motherfucker', 'bullshit',
+      'kys', 'killurself', 'suicide', 'chink', 'spic', 'kike', 'wetback', 'coon', 'tranny'
+    ];
+
+    function normalizeModerationText(input) {
+      return String(input || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/0/g, 'o')
+        .replace(/1/g, 'i')
+        .replace(/!/g, 'i')
+        .replace(/\|/g, 'i')
+        .replace(/3/g, 'e')
+        .replace(/4/g, 'a')
+        .replace(/@/g, 'a')
+        .replace(/5/g, 's')
+        .replace(/\$/g, 's')
+        .replace(/7/g, 't')
+        .replace(/\+/g, 't')
+        .replace(/8/g, 'b')
+        .replace(/9/g, 'g')
+        .replace(/[^a-z]/g, '')
+        .replace(/(.)\1+/g, '$1');
+    }
+
+    function validateStrictName(rawValue, allowEmpty = false) {
+      const collapsed = String(rawValue || '').replace(/\s+/g, ' ').trim();
+      if (!collapsed) {
+        return allowEmpty
+          ? { valid: true, value: '', error: '' }
+          : { valid: false, value: '', error: 'Please enter your name.' };
+      }
+      if (collapsed.length > 20) {
+        return { valid: false, value: collapsed, error: 'Name must be 20 characters or fewer.' };
+      }
+      if (!/^[A-Za-z0-9 ]+$/.test(collapsed)) {
+        return { valid: false, value: collapsed, error: 'Only letters, numbers, and single spaces are allowed.' };
+      }
+      const normalized = normalizeModerationText(collapsed);
+      for (const term of BLOCKED_TERMS) {
+        const cleanTerm = term.replace(/(.)\1+/g, '$1');
+        if (normalized.includes(cleanTerm)) {
+          return { valid: false, value: collapsed, error: 'That name is blocked by moderation.' };
+        }
+      }
+      return { valid: true, value: collapsed, error: '' };
+    }
+
+    function validateLiveNameInput(inputId, errorId, allowEmpty = false) {
+      const inputEl = document.getElementById(inputId);
+      const errorEl = document.getElementById(errorId);
+      if (!inputEl || !errorEl) return { valid: false, value: '', error: '' };
+      const res = validateStrictName(inputEl.value, allowEmpty);
+      if (!res.valid && inputEl.value.trim().length > 0) {
+        errorEl.textContent = res.error;
+        errorEl.classList.remove('hidden');
+        inputEl.classList.add('border-[#ff4d2d]');
+      } else {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+        inputEl.classList.remove('border-[#ff4d2d]');
+      }
+      return res;
+    }
+
+    function getTodayLocalDate() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    }
+
+    function parseLocalYMD(ymdStr) {
+      if (typeof ymdStr === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ymdStr.trim())) {
+        const [y, m, d] = ymdStr.trim().split('-').map(Number);
+        return new Date(y, m - 1, d, 0, 0, 0, 0);
+      }
+      return getTodayLocalDate();
+    }
+
+    function toLocalYMD(dateObj = getTodayLocalDate()) {
+      const d = dateObj instanceof Date ? dateObj : parseLocalYMD(dateObj);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(dateObj = getTodayLocalDate()) {
+      const d = dateObj instanceof Date ? dateObj : parseLocalYMD(dateObj);
+      return d.toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function getDayOffsetFromStart(startDateStr) {
+      const today = getTodayLocalDate();
+      const start = parseLocalYMD(startDateStr);
+      const todayUtcMid = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+      const startUtcMid = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+      return Math.round((todayUtcMid - startUtcMid) / MS_PER_DAY);
+    }
+
+    function getActiveChallengeDay(startDateStr) {
+      const offset = getDayOffsetFromStart(startDateStr);
+      if (offset < 0) return 1;
+      return Math.max(1, Math.min(365, offset + 1));
+    }
+
+    function getDateLabelForDay(startDateStr, dayNum) {
+      const start = parseLocalYMD(startDateStr);
+      const target = new Date(start.getFullYear(), start.getMonth(), start.getDate() + (dayNum - 1), 0, 0, 0, 0);
+      return formatDisplayDate(target);
+    }
+
+    function enforceStartDateMin() {
+      const todayStr = toLocalYMD(getTodayLocalDate());
+      const input = document.getElementById('input-start-date');
+      if (!input) return todayStr;
+      input.min = todayStr;
+      if (!input.value || input.value < todayStr) {
+        input.value = todayStr;
+      }
+      return input.value;
+    }
+
+    function handleStartDateChange() {
+      const todayStr = toLocalYMD(getTodayLocalDate());
+      const input = document.getElementById('input-start-date');
+      if (input && input.value && input.value < todayStr) {
+        input.value = todayStr;
+        showToast("Past start dates are blocked—reset to today's local date.", "warning");
+      }
+    }
+
+    function openModal(title, bodyHtml, actions = []) {
+      const overlay = document.getElementById('modal-overlay');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = act.label;
+        if (act.style === 'primary') {
+          btn.className = 'px-4 py-2.5 rounded-xl bg-[#ccff00] hover:bg-[#d8ff33] text-black text-xs font-extrabold transition active:scale-95';
+        } else if (act.style === 'danger') {
+          btn.className = 'px-4 py-2.5 rounded-xl bg-[#ff4d2d] hover:opacity-90 text-white text-xs font-extrabold transition active:scale-95';
+        } else {
+          btn.className = 'px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition active:scale-95';
+        }
+        btn.addEventListener('click', () => {
+          if (typeof act.onClick === 'function') act.onClick();
+        });
+        actionsEl.appendChild(btn);
+      });
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function isModalOpen() {
+      const overlay = document.getElementById('modal-overlay');
+      return overlay && !overlay.classList.contains('hidden');
+    }
+
+    function showRulesModal() {
+      openModal(
+        "Challenge Rules",
+        `<div class="space-y-2.5 text-xs sm:text-sm text-zinc-300">
+          <p><strong class="text-white">+1 Every Day:</strong> Day 1 = 1 pushup up to Day 365 = 365 pushups (<strong>66,795 total</strong>).</p>
+          <p><strong class="text-white">Local Calendar Day:</strong> Active day uses <span class="font-mono text-[#ccff00]">(Today - Start Date) + 1</span>. Future dates open a waiting room first.</p>
+          <p><strong class="text-white">Strict vs. Casual:</strong> Strict Elimination flags missed earlier days unless cleared with a Buy-Back or switched to Casual mode.</p>
+          <p><strong class="text-white">72-Hour Squad Chat:</strong> Messages sync in real time and automatically expire after 72 hours.</p>
+        </div>`,
+        [{ label: "Got It", style: "primary", onClick: closeModal }]
+      );
+    }
+
+    function openJoinedMembersModal() {
+      const activeChallengeDay = state.partyData ? getActiveChallengeDay(state.partyData.startDate) : 1;
+      const hasStarted = state.partyData ? getDayOffsetFromStart(state.partyData.startDate) >= 0 : true;
+      const mode = (state.partyData && state.partyData.mode) || 'strict';
+      const memberList = Object.values(state.members || {});
+
+      if (memberList.length === 0) {
+        openModal(
+          "Who Joined",
+          `<p class="text-xs text-zinc-400">No squad members found yet. Share code <span class="font-mono font-bold text-[#ccff00]">${escapeHtml(state.partyCode || '')}</span> to invite friends.</p>`,
+          [
+            { label: "Copy Code & Link", style: "secondary", onClick: () => { closeModal(); copyInviteSummary(); } },
+            { label: "Close", style: "primary", onClick: closeModal }
+          ]
+        );
+        return;
+      }
+
+      const rowsHtml = memberList.map(m => {
+        const st = computeMemberStats(m, activeChallengeDay, mode, hasStarted);
+        const todayLogged = Number((m.logs && m.logs[String(activeChallengeDay)]) || 0);
+        const isMe = !!(currentUser && m.uid === currentUser.uid);
+        const statusLabel = m.isEliminated
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ff4d2d]/20 text-[#ff4d2d]">OUT</span>`
+          : !hasStarted
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300">Waiting</span>`
+            : todayLogged >= activeChallengeDay
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ccff00]/15 text-[#ccff00]">Done ✓</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-300">${todayLogged}/${activeChallengeDay}</span>`;
+
+        return `
+          <div class="p-3 rounded-2xl bg-[#121216] border ${isMe ? 'border-[#ccff00]/45' : 'border-zinc-800'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(m.name || 'Member')}</span>
+                ${isMe ? `<span class="text-[10px] font-mono text-[#ccff00]">(You)</span>` : ''}
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400 mt-0.5">${st.totalReps.toLocaleString()} total reps · ${st.streak}d streak</div>
+            </div>
+            ${statusLabel}
+          </div>`;
+      }).join('');
+
+      openModal(
+        `Who Joined (${memberList.length})`,
+        `<div class="space-y-2"><div class="text-xs text-zinc-400 mb-2">Party <span class="font-mono font-bold text-white">${escapeHtml(state.partyCode || '')}</span> • ${escapeHtml((state.partyData && state.partyData.name) || '')}</div>${rowsHtml}</div>`,
+        [
+          { label: "Open Players Tab", style: "secondary", onClick: () => { closeModal(); switchTab('leaderboard'); } },
+          { label: "Close", style: "primary", onClick: closeModal }
+        ]
+      );
+    }
+
+    function openLeavePartyModal() {
+      const code = state.partyCode;
+      if (!code) { resetToLobbyState(); return; }
+      openModal(
+        "Leave Party?",
+        `<p class="text-xs sm:text-sm text-zinc-300">Leave party <span class="font-mono font-bold text-[#ccff00]">${escapeHtml(code)}</span> and return to the lobby? Your name stays saved.</p>`,
+        [
+          { label: "Cancel", style: "secondary", onClick: closeModal },
+          { label: "Leave Party", style: "danger", onClick: async () => { closeModal(); await leavePartyCleanly(); } }
+        ]
+      );
+    }
+
+    function showView(viewName) {
+      ['loading', 'lobby', 'dashboard'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      const leaveBtn = document.getElementById('btn-header-leave');
+      if (viewName === 'dashboard' && state.partyCode) {
+        leaveBtn.classList.remove('hidden');
+      } else {
+        leaveBtn.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['tracker', 'chat', 'leaderboard', 'milestones'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+        if (btn) {
+          btn.className = t === tabName
+            ? 'py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#ccff00] text-black shadow whitespace-nowrap flex items-center justify-center gap-1'
+            : 'py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-zinc-400 hover:text-white whitespace-nowrap flex items-center justify-center gap-1';
+        }
+      });
+    }
+
+    async function initApp() {
+      enforceStartDateMin();
+      ensureLocalAnonymousUser();
+
+      const params = new URLSearchParams(window.location.search);
+      const partyFromUrl = params.get('party');
+      if (partyFromUrl) {
+        document.getElementById('input-join-code').value = partyFromUrl.trim().toUpperCase().slice(0, 6);
+      }
+
+      const hardTimeout = setTimeout(() => {
+        if (!startupSettled) {
+          startupSettled = true;
+          if (!state.partyCode) {
+            showView('lobby');
+          }
+        }
+      }, 600);
+
+      try {
+        await restoreLocalProfileAndMaybeRejoin(partyFromUrl);
+      } catch (localErr) {
+        console.warn("Local startup fallback:", localErr);
+        if (!state.partyCode) {
+          showView('lobby');
+        }
+      } finally {
+        startupSettled = true;
+        clearTimeout(hardTimeout);
+        if (!state.partyCode) {
+          showView('lobby');
+        }
+      }
+
+      try {
+        if (!initializeApp || !getAuth || !signInAnonymously || !onAuthStateChanged || !getDatabase) {
+          if (!state.partyCode) showView('lobby');
+          return;
+        }
+        const firebaseApp = initializeApp(firebaseConfig);
+        auth = getAuth(firebaseApp);
+        rtdb = getDatabase(firebaseApp);
+
+        onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            currentUser = user;
+            if (state.partyCode) {
+              attachRealtimeListeners(state.partyCode);
+            } else {
+              try {
+                await restoreLocalProfileAndMaybeRejoin(partyFromUrl);
+              } catch (_) {
+                showView('lobby');
+              }
+            }
+          }
+        }, () => {
+          if (!state.partyCode) showView('lobby');
+        });
+
+        signInAnonymously(auth).catch((authErr) => {
+          console.warn("Anonymous auth fallback:", authErr);
+          if (!state.partyCode) showView('lobby');
+        });
+      } catch (err) {
+        console.warn("Using localStorage fallback in preview environment:", err);
+        if (!state.partyCode) {
+          showView('lobby');
+        }
+      }
+    }
+
+    function ensureLocalAnonymousUser() {
+      const dbObj = readLocalDB();
+      if (!dbObj.profile || !dbObj.profile.uid) {
+        dbObj.profile = { ...(dbObj.profile || {}), uid: 'anon_' + Math.random().toString(36).slice(2, 10) };
+        writeLocalDB(dbObj);
+      }
+      if (!currentUser) currentUser = { uid: dbObj.profile.uid, isAnonymous: true };
+    }
+
+    async function restoreLocalProfileAndMaybeRejoin(partyFromUrl) {
+      const dbObj = readLocalDB();
+      const prof = dbObj.profile || {};
+      if (prof.userName) {
+        state.userName = prof.userName;
+        const nameInput = document.getElementById('input-display-name');
+        if (nameInput && !nameInput.value) {
+          nameInput.value = prof.userName;
+        }
+      }
+      if (Array.isArray(prof.userParties)) {
+        state.userParties = prof.userParties;
+        renderRecentParties();
+      }
+
+      if (!partyFromUrl && prof.lastPartyCode && state.userName) {
+        await joinPartyInternal(prof.lastPartyCode, state.userName, true);
+      }
+      if (!state.partyCode) {
+        showView('lobby');
+      }
+    }
+
+    function saveProfileLocal(lastPartyCode = undefined) {
+      const dbObj = readLocalDB();
+      dbObj.profile = {
+        ...(dbObj.profile || {}),
+        uid: currentUser ? currentUser.uid : (dbObj.profile && dbObj.profile.uid),
+        userName: state.userName,
+        userParties: state.userParties
+      };
+      if (lastPartyCode !== undefined) dbObj.profile.lastPartyCode = lastPartyCode;
+      writeLocalDB(dbObj);
+    }
+
+    function renderRecentParties() {
+      const wrap = document.getElementById('recent-parties-wrap');
+      const list = document.getElementById('recent-parties-list');
+      if (!state.userParties || state.userParties.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = '';
+      state.userParties.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0e0e12] hover:bg-zinc-900 border border-zinc-800 text-left transition';
+        btn.innerHTML = `<span class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</span><span class="font-mono text-xs font-bold text-[#ccff00] ml-2">${escapeHtml(p.code)} →</span>`;
+        btn.addEventListener('click', () => quickRejoinParty(p.code));
+        list.appendChild(btn);
+      });
+    }
+
+    function addRecentParty(code, name) {
+      const filtered = (state.userParties || []).filter(item => item.code !== code);
+      filtered.unshift({ code, name });
+      state.userParties = filtered.slice(0, 5);
+      renderRecentParties();
+    }
+
+    function generateCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    async function handleCreateParty() {
+      const nameRes = validateLiveNameInput('input-display-name', 'error-display-name', false);
+      if (!nameRes.valid) { showToast(nameRes.error, "error"); document.getElementById('input-display-name').focus(); return; }
+      const partyNameRes = validateLiveNameInput('input-party-name', 'error-party-name', true);
+      if (!partyNameRes.valid) { showToast(partyNameRes.error, "error"); document.getElementById('input-party-name').focus(); return; }
+
+      const todayStr = toLocalYMD(getTodayLocalDate());
+      const startDateInput = document.getElementById('input-start-date').value || todayStr;
+      if (startDateInput < todayStr) {
+        enforceStartDateMin();
+        showToast("Past start dates are blocked. Choose today or a future date.", "error");
+        return;
+      }
+
+      const memberName = nameRes.value;
+      const partyName = partyNameRes.value || `${memberName} Squad`.slice(0, 20);
+      const mode = document.getElementById('input-party-mode').value || 'strict';
+      const stakes = document.getElementById('input-party-stakes').value.trim() || 'First out buys dinner for the survivors';
+      const code = generateCode();
+
+      state.userName = memberName;
+      const btn = document.getElementById('btn-create-party');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+
+      try {
+        const uid = currentUser ? currentUser.uid : 'local_user';
+        const partyRecord = { code, name: partyName, startDate: startDateInput, mode, stakes, createdBy: uid, createdAt: Date.now() };
+        const memberRecord = { uid, name: memberName, logs: {}, buyBacks: 0, joinedAt: Date.now() };
+
+        const localDb = readLocalDB();
+        localDb.parties[code] = partyRecord;
+        localDb.members[code] = { [uid]: memberRecord };
+        localDb.chats[code] = [];
+        writeLocalDB(localDb);
+
+        if (rtdb && currentUser && !currentUser.isAnonymous) {
+          try {
+            await set(ref(rtdb, `parties/${code}`), partyRecord);
+            await set(ref(rtdb, `members/${code}/${uid}`), memberRecord);
+          } catch (rtdbErr) { console.warn("RTDB write fell back to localStorage:", rtdbErr); }
+        }
+
+        addRecentParty(code, partyName);
+        saveProfileLocal(code);
+        attachRealtimeListeners(code);
+        showToast(`Party ${code} ready!`, "success");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Party';
+      }
+    }
+
+    async function handleJoinParty() {
+      const nameRes = validateLiveNameInput('input-display-name', 'error-display-name', false);
+      const code = document.getElementById('input-join-code').value.trim().toUpperCase();
+      if (!nameRes.valid) { showToast(nameRes.error, "error"); document.getElementById('input-display-name').focus(); return; }
+      if (code.length !== 6) { showToast("Please enter a 6-character party code.", "error"); document.getElementById('input-join-code').focus(); return; }
+      await joinPartyInternal(code, nameRes.value, false);
+    }
+
+    async function quickRejoinParty(code) {
+      const rawName = document.getElementById('input-display-name').value.trim() || state.userName;
+      const nameRes = validateStrictName(rawName, false);
+      if (!nameRes.valid) { showToast(nameRes.error, "error"); document.getElementById('input-display-name').focus(); return; }
+      await joinPartyInternal(code, nameRes.value, false);
+    }
+
+    async function joinPartyInternal(code, memberName, silent = false) {
+      state.userName = memberName;
+      const btn = document.getElementById('btn-join-party');
+      btn.disabled = true;
+      btn.textContent = 'Joining...';
+      try {
+        const uid = currentUser ? currentUser.uid : 'local_user';
+        let partyObj = null;
+        const localDb = readLocalDB();
+
+        if (rtdb && currentUser && !currentUser.isAnonymous) {
+          try {
+            const snap = await get(ref(rtdb, `parties/${code}`));
+            if (snap.exists()) {
+              partyObj = snap.val();
+              const existingMemberSnap = await get(ref(rtdb, `members/${code}/${uid}`));
+              if (existingMemberSnap.exists()) {
+                await update(ref(rtdb, `members/${code}/${uid}`), { name: memberName });
+              } else {
+                await set(ref(rtdb, `members/${code}/${uid}`), { uid, name: memberName, logs: {}, buyBacks: 0, joinedAt: Date.now() });
+              }
+            }
+          } catch (rtdbErr) { console.warn("RTDB read error, checking localStorage fallback:", rtdbErr); }
+        }
+
+        if (!partyObj && localDb.parties[code]) {
+          partyObj = localDb.parties[code];
+          if (!localDb.members[code]) localDb.members[code] = {};
+          if (!localDb.members[code][uid]) {
+            localDb.members[code][uid] = { uid, name: memberName, logs: {}, buyBacks: 0, joinedAt: Date.now() };
+          } else {
+            localDb.members[code][uid].name = memberName;
+          }
+          writeLocalDB(localDb);
+        }
+
+        if (!partyObj) {
+          if (!silent) showToast(`Party "${code}" was not found.`, "error");
+          if (silent) showView('lobby');
+          return;
+        }
+
+        addRecentParty(code, partyObj.name);
+        saveProfileLocal(code);
+        attachRealtimeListeners(code);
+        if (!silent) showToast(`Joined ${partyObj.name}!`, "success");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Join Party';
+      }
+    }
+
+    async function leavePartyCleanly() {
+      const code = state.partyCode;
+      const uid = currentUser && currentUser.uid;
+      detachListeners();
+      if (code && uid) {
+        const localDb = readLocalDB();
+        if (localDb.members && localDb.members[code] && localDb.members[code][uid]) {
+          delete localDb.members[code][uid];
+          writeLocalDB(localDb);
+        }
+        if (rtdb && currentUser && !currentUser.isAnonymous) {
+          try { await remove(ref(rtdb, `members/${code}/${uid}`)); } catch (err) { console.warn(err); }
+        }
+      }
+      saveProfileLocal('');
+      resetToLobbyState();
+      showToast("Left party cleanly.", "info");
+    }
+
+    function detachListeners() {
+      if (typeof state.unsubParty === 'function') state.unsubParty();
+      if (typeof state.unsubMembers === 'function') state.unsubMembers();
+      if (typeof state.unsubChats === 'function') state.unsubChats();
+      state.unsubParty = null;
+      state.unsubMembers = null;
+      state.unsubChats = null;
+    }
+
+    function attachRealtimeListeners(code) {
+      detachListeners();
+      state.partyCode = code;
+      state.initializedDayForParty = null;
+
+      const localDb = readLocalDB();
+      if (localDb.parties[code]) {
+        state.partyData = localDb.parties[code];
+        state.members = localDb.members[code] || {};
+        state.messages = pruneExpiredMessages(localDb.chats[code] || [], code);
+        state.selectedDay = getActiveChallengeDay(state.partyData.startDate);
+        state.initializedDayForParty = code;
+        showView('dashboard');
+        renderAll();
+      }
+
+      if (rtdb && currentUser && !currentUser.isAnonymous) {
+        state.unsubParty = onValue(ref(rtdb, `parties/${code}`), (snapshot) => {
+          if (!state.partyCode) return;
+          if (!snapshot.exists()) {
+            const fallbackParty = readLocalDB().parties[code];
+            if (!fallbackParty) { showToast("Party removed.", "error"); resetToLobbyState(); return; }
+            state.partyData = fallbackParty;
+          } else {
+            state.partyData = snapshot.val();
+            const dbCopy = readLocalDB();
+            dbCopy.parties[code] = state.partyData;
+            writeLocalDB(dbCopy);
+          }
+          if (state.initializedDayForParty !== code) {
+            state.selectedDay = getActiveChallengeDay(state.partyData.startDate);
+            state.initializedDayForParty = code;
+          }
+          showView('dashboard');
+          renderAll();
+        });
+
+        state.unsubMembers = onValue(ref(rtdb, `members/${code}`), (snapshot) => {
+          if (!state.partyCode) return;
+          state.members = snapshot.exists() ? snapshot.val() : {};
+          const dbCopy = readLocalDB();
+          dbCopy.members[code] = state.members;
+          writeLocalDB(dbCopy);
+          if (state.partyData) renderAll();
+        });
+
+        state.unsubChats = onValue(ref(rtdb, `chats/${code}`), (snapshot) => {
+          if (!state.partyCode) return;
+          const now = Date.now();
+          const list = [];
+          if (snapshot.exists()) {
+            snapshot.forEach((childSnap) => {
+              const item = childSnap.val();
+              const id = item.id || childSnap.key;
+              const createdAt = Number(item.createdAt || now);
+              const expiresAt = Number(item.expiresAt || (createdAt + CHAT_TTL_MS));
+              if (now >= expiresAt) {
+                remove(ref(rtdb, `chats/${code}/${childSnap.key}`)).catch(() => {});
+              } else {
+                list.push({ ...item, id, createdAt, expiresAt });
+              }
+            });
+          }
+          list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          state.messages = list;
+          const dbCopy = readLocalDB();
+          dbCopy.chats[code] = list;
+          writeLocalDB(dbCopy);
+          if (state.partyData) renderChatFeed();
+        });
+      }
+    }
+
+    function pruneExpiredMessages(msgList, code) {
+      const now = Date.now();
+      const active = [];
+      let removedAny = false;
+      for (const m of (msgList || [])) {
+        const createdAt = Number(m.createdAt || now);
+        const exp = Number(m.expiresAt || (createdAt + CHAT_TTL_MS));
+        if (now >= exp) removedAny = true;
+        else active.push({ ...m, createdAt, expiresAt: exp });
+      }
+      if (removedAny && code) {
+        const dbCopy = readLocalDB();
+        dbCopy.chats[code] = active;
+        writeLocalDB(dbCopy);
+      }
+      return active.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    }
+
+    function resetToLobbyState() {
+      detachListeners();
+      state.partyCode = null;
+      state.partyData = null;
+      state.members = {};
+      state.messages = [];
+      state.initializedDayForParty = null;
+      state.activeTab = 'tracker';
+      switchTab('tracker');
+      showView('lobby');
+    }
+
+    function ensureMyMemberRecord() {
+      const uid = currentUser ? currentUser.uid : 'local_user';
+      if (!state.members[uid]) {
+        state.members[uid] = { uid, name: state.userName || 'Member', logs: {}, buyBacks: 0, joinedAt: Date.now() };
+      }
+      if (!state.members[uid].logs || typeof state.members[uid].logs !== 'object') state.members[uid].logs = {};
+      return state.members[uid];
+    }
+
+    async function persistDayReps(dayNum, newCount) {
+      const me = ensureMyMemberRecord();
+      if (!me || !state.partyCode) return;
+      const dayKey = String(dayNum);
+      me.logs[dayKey] = newCount;
+      const dbCopy = readLocalDB();
+      if (!dbCopy.members[state.partyCode]) dbCopy.members[state.partyCode] = {};
+      dbCopy.members[state.partyCode][me.uid] = me;
+      writeLocalDB(dbCopy);
+      renderAll();
+      if (rtdb && currentUser && !currentUser.isAnonymous) {
+        try { await set(ref(rtdb, `members/${state.partyCode}/${currentUser.uid}/logs/${dayKey}`), newCount); } catch (err) { console.warn(err); }
+      }
+    }
+
+    async function addReps(delta) {
+      if (!state.partyData || getDayOffsetFromStart(state.partyData.startDate) < 0) { showToast("Challenge is still in the waiting room.", "info"); return; }
+      const activeDay = Number(state.selectedDay);
+      const me = ensureMyMemberRecord();
+      const prevLogged = Number((me && me.logs && me.logs[String(activeDay)]) || 0);
+      const nextLogged = prevLogged + Number(delta);
+      await persistDayReps(activeDay, nextLogged);
+      if (prevLogged < activeDay && nextLogged >= activeDay) showToast(`Day ${activeDay} complete! (${nextLogged}/${activeDay} pushups)`, "success");
+      else showToast(`Day ${activeDay}: +${delta} rep${delta > 1 ? 's' : ''} (${nextLogged}/${activeDay})`, "info");
+    }
+
+    async function completeRemainingReps() {
+      if (!state.partyData || getDayOffsetFromStart(state.partyData.startDate) < 0) { showToast("Challenge is still in the waiting room.", "info"); return; }
+      const activeDay = Number(state.selectedDay);
+      const me = ensureMyMemberRecord();
+      const currentLogged = Number((me && me.logs && me.logs[String(activeDay)]) || 0);
+      if (currentLogged >= activeDay) { showToast(`Day ${activeDay} is already complete!`, "success"); return; }
+      const added = activeDay - currentLogged;
+      await persistDayReps(activeDay, activeDay);
+      showToast(`Day ${activeDay} complete! (+${added} reps → ${activeDay}/${activeDay})`, "success");
+    }
+
+    async function resetDayReps() {
+      if (!state.partyData || getDayOffsetFromStart(state.partyData.startDate) < 0) return;
+      const activeDay = Number(state.selectedDay);
+      await persistDayReps(activeDay, 0);
+      showToast(`Day ${activeDay} reset to 0 reps.`, "info");
+    }
+
+    function changeSelectedDay(step) {
+      const nextDay = Math.max(1, Math.min(365, Number(state.selectedDay) + Number(step)));
+      if (nextDay !== state.selectedDay) { state.selectedDay = nextDay; renderAll(); }
+    }
+
+    function jumpToToday() {
+      if (!state.partyData) return;
+      state.selectedDay = getActiveChallengeDay(state.partyData.startDate);
+      renderAll();
+    }
+
+    function reviveSelfPrompt() {
+      openModal(
+        "Use a Buy-Back?",
+        `<p>Use a <span class="text-[#ccff00] font-bold">Buy-Back</span> to clear a missed day penalty in Strict Elimination mode.</p>`,
+        [
+          { label: "Cancel", style: "secondary", onClick: closeModal },
+          { label: "Apply Buy-Back", style: "primary", onClick: async () => {
+            closeModal();
+            const me = ensureMyMemberRecord();
+            if (!me || !state.partyCode) return;
+            const nextBuyBacks = Number(me.buyBacks || 0) + 1;
+            me.buyBacks = nextBuyBacks;
+            const dbCopy = readLocalDB();
+            if (dbCopy.members[state.partyCode] && dbCopy.members[state.partyCode][me.uid]) {
+              dbCopy.members[state.partyCode][me.uid].buyBacks = nextBuyBacks;
+              writeLocalDB(dbCopy);
+            }
+            renderAll();
+            if (rtdb && currentUser && !currentUser.isAnonymous) {
+              try { await update(ref(rtdb, `members/${state.partyCode}/${currentUser.uid}`), { buyBacks: nextBuyBacks }); } catch (e) { console.warn(e); }
+            }
+            showToast("Buy-Back applied!", "success");
+          }}
+        ]
+      );
+    }
+
+    function computeMemberStats(member, activeChallengeDay, mode, hasStarted) {
+      const logs = (member && member.logs) || {};
+      let totalReps = 0, completedDays = 0, missedDays = 0;
+      for (let d = 1; d <= 365; d++) {
+        const reps = Number(logs[String(d)] || 0);
+        totalReps += reps;
+        if (reps >= d) completedDays++;
+        else if (hasStarted && d < activeChallengeDay) missedDays++;
+      }
+      let streak = 0;
+      if (hasStarted) {
+        let cursor = activeChallengeDay;
+        if (Number(logs[String(cursor)] || 0) < cursor) cursor = activeChallengeDay - 1;
+        while (cursor >= 1 && Number(logs[String(cursor)] || 0) >= cursor) { streak++; cursor--; }
+      }
+      const buyBacks = Number((member && member.buyBacks) || 0);
+      const isEliminated = hasStarted && mode === 'strict' && Math.max(0, missedDays - buyBacks) > 0;
+      return { totalReps, completedDays, streak, isEliminated };
+    }
+
+    function getPacingTip(day) {
+      if (day <= 10) return `Clean chest-to-floor form for all ${day} rep${day > 1 ? 's' : ''}.`;
+      if (day <= 35) return `Split into 2 sets (${Math.ceil(day / 2)} + ${Math.floor(day / 2)}) if needed.`;
+      if (day <= 100) return `Break into 3–4 manageable sets throughout the day.`;
+      return `Space sets of ${Math.ceil(day / 6)} reps across your day to stay fresh.`;
+    }
+
+    function formatChatTime(createdAt) {
+      const d = new Date(Number(createdAt || Date.now()));
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function handleSendChatMessage(event) {
+      if (event) event.preventDefault();
+      if (!state.partyCode) return;
+
+      const inputEl = document.getElementById('input-chat-message');
+      const text = String((inputEl && inputEl.value) || '').trim();
+      if (!text) return;
+
+      const uid = currentUser ? currentUser.uid : 'local_user';
+      const me = ensureMyMemberRecord();
+      const senderName = (me && me.name) || state.userName || 'Member';
+      const createdAt = Date.now();
+      const expiresAt = createdAt + CHAT_TTL_MS;
+      const msgId = `msg_${createdAt}_${uid.slice(0, 6)}`;
+
+      const msgRecord = {
+        id: msgId,
+        uid,
+        senderName,
+        text,
+        createdAt,
+        expiresAt
+      };
+
+      if (inputEl) inputEl.value = '';
+
+      const dbCopy = readLocalDB();
+      const currentList = pruneExpiredMessages(dbCopy.chats[state.partyCode] || [], state.partyCode);
+      currentList.push(msgRecord);
+      dbCopy.chats[state.partyCode] = currentList;
+      writeLocalDB(dbCopy);
+      state.messages = currentList;
+      renderChatFeed();
+
+      if (rtdb && currentUser && !currentUser.isAnonymous) {
+        try {
+          await set(ref(rtdb, `chats/${state.partyCode}/${msgId}`), msgRecord);
+        } catch (err) {
+          console.warn("RTDB chat send fell back to localStorage:", err);
+        }
+      }
+    }
+
+    function renderChatFeed() {
+      const activeMessages = pruneExpiredMessages(state.messages || [], state.partyCode);
+      state.messages = activeMessages;
+
+      const badge = document.getElementById('tab-chat-badge');
+      if (badge) {
+        if (activeMessages.length > 0) {
+          badge.textContent = activeMessages.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      const container = document.getElementById('chat-messages-list');
+      if (!container) return;
+
+      if (activeMessages.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[#121216] border border-zinc-800/80 p-6 text-center">
+            <p class="text-xs sm:text-sm font-bold text-zinc-300">No messages yet</p>
+            <p class="text-xs text-zinc-500 mt-1">Say hello to your squad. Messages expire after 72 hours.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const uid = currentUser ? currentUser.uid : 'local_user';
+      container.innerHTML = activeMessages.map(m => {
+        const isMe = m.uid === uid;
+        return `
+          <div class="p-3 rounded-2xl ${isMe ? 'bg-[#ccff00]/10 border border-[#ccff00]/30' : 'bg-[#121216] border border-zinc-800/90'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold ${isMe ? 'text-[#ccff00]' : 'text-white'}">${escapeHtml(m.senderName || 'Member')}${isMe ? ' (You)' : ''}</span>
+              <span class="font-mono text-[10px] text-zinc-500">${escapeHtml(formatChatTime(m.createdAt))}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-200 mt-1 break-words">${escapeHtml(m.text || '')}</p>
+          </div>
+        `;
+      }).join('');
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderAll() {
+      if (!state.partyData) return;
+      const today = getTodayLocalDate();
+      const todayStr = toLocalYMD(today);
+      const dayOffset = getDayOffsetFromStart(state.partyData.startDate);
+      const isWaitingRoom = dayOffset < 0;
+      const hasStarted = !isWaitingRoom;
+      const activeChallengeDay = getActiveChallengeDay(state.partyData.startDate);
+
+      document.getElementById('dash-party-name').textContent = state.partyData.name || 'Squad';
+      document.getElementById('dash-party-code-badge').textContent = state.partyCode || '------';
+      document.getElementById('dash-party-stakes').textContent = `Stakes: ${state.partyData.stakes || 'Bragging rights'}`;
+
+      const waitingCard = document.getElementById('prestart-waiting-card');
+      const activeBody = document.getElementById('active-tracker-body');
+      if (isWaitingRoom) {
+        waitingCard.classList.remove('hidden'); activeBody.classList.add('hidden');
+        const startLabel = formatDisplayDate(state.partyData.startDate);
+        document.getElementById('waiting-start-date-label').textContent = startLabel;
+        document.getElementById('waiting-start-date-heading').textContent = startLabel;
+        document.getElementById('waiting-start-date-inline').textContent = startLabel;
+        const daysAway = Math.abs(dayOffset);
+        document.getElementById('waiting-days-left').textContent = `${daysAway} day${daysAway === 1 ? '' : 's'} left`;
+      } else {
+        waitingCard.classList.add('hidden'); activeBody.classList.remove('hidden');
+      }
+
+      const selDay = Math.max(1, Math.min(365, Number(state.selectedDay || activeChallengeDay)));
+      state.selectedDay = selDay;
+      document.getElementById('selected-day-num').textContent = selDay;
+      document.getElementById('live-today-calendar').textContent = `Today: ${formatDisplayDate(today)} (${todayStr})`;
+      document.getElementById('selected-day-date').textContent = `Day ${selDay} date: ${getDateLabelForDay(state.partyData.startDate, selDay)}`;
+
+      const badgeEl = document.getElementById('selected-day-badge');
+      const jumpTodayBtn = document.getElementById('btn-jump-today');
+      document.getElementById('jump-today-num').textContent = activeChallengeDay;
+      if (selDay === activeChallengeDay && hasStarted) {
+        badgeEl.textContent = 'Today'; badgeEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#ccff00]/15 text-[#ccff00]';
+        jumpTodayBtn.classList.add('hidden');
+      } else if (selDay < activeChallengeDay) {
+        badgeEl.textContent = 'Past Day'; badgeEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-zinc-800 text-zinc-300';
+        jumpTodayBtn.classList.remove('hidden');
+      } else {
+        badgeEl.textContent = 'Upcoming'; badgeEl.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-sky-500/15 text-sky-400';
+        jumpTodayBtn.classList.remove('hidden');
+      }
+
+      const me = ensureMyMemberRecord();
+      const myStats = computeMemberStats(me, activeChallengeDay, state.partyData.mode, hasStarted);
+      document.getElementById('eliminated-banner').classList.toggle('hidden', !myStats.isEliminated);
+
+      const targetReps = selDay;
+      const loggedReps = Number((me && me.logs && me.logs[String(selDay)]) || 0);
+      const remaining = Math.max(0, targetReps - loggedReps);
+      const circumference = 2 * Math.PI * 96;
+      const circleEl = document.getElementById('rep-progress-circle');
+      circleEl.style.strokeDasharray = circumference.toFixed(2);
+      circleEl.style.strokeDashoffset = (circumference * (1 - Math.min(1, loggedReps / Math.max(1, targetReps)))).toFixed(2);
+
+      document.getElementById('reps-logged-display').textContent = loggedReps;
+      document.getElementById('reps-target-display').textContent = targetReps;
+      document.getElementById('reps-remaining-label').textContent = remaining === 0 ? `Day ${selDay} target reached` : `${remaining} rep${remaining === 1 ? '' : 's'} left`;
+      document.getElementById('btn-complete-count').textContent = remaining;
+      document.getElementById('complete-glow').classList.toggle('hidden', loggedReps < targetReps);
+      document.getElementById('strategy-day').textContent = selDay;
+      document.getElementById('strategy-tip').textContent = getPacingTip(selDay);
+      document.getElementById('strategy-pct').textContent = `${((targetReps / TOTAL_YEAR_REPS) * 100).toFixed(2)}%`;
+
+      const memberEntries = Object.values(state.members || {});
+      const totalMembers = Math.max(1, memberEntries.length);
+      document.getElementById('banner-joined-count').textContent = totalMembers;
+      document.getElementById('waiting-joined-count').textContent = totalMembers;
+
+      const enriched = memberEntries.map(m => ({ ...m, ...computeMemberStats(m, activeChallengeDay, state.partyData.mode, hasStarted), todayLogged: Number((m.logs && m.logs[String(activeChallengeDay)]) || 0) }));
+      document.getElementById('lb-survivors-count').textContent = `${enriched.filter(x => !x.isEliminated).length}/${totalMembers} Alive`;
+      enriched.sort((a, b) => (a.isEliminated !== b.isEliminated ? (a.isEliminated ? 1 : -1) : b.totalReps !== a.totalReps ? b.totalReps - a.totalReps : b.streak - a.streak));
+
+      const uid = currentUser ? currentUser.uid : 'local_user';
+      document.getElementById('leaderboard-list').innerHTML = enriched.map((m, idx) => {
+        const doneToday = hasStarted && m.todayLogged >= activeChallengeDay;
+        return `<div class="p-4 rounded-2xl bg-[#121216] border ${m.uid === uid ? 'border-[#ccff00]/50' : 'border-zinc-800/90'} flex items-center justify-between gap-3">
+          <div class="min-w-0"><div class="flex items-center gap-2"><span class="font-mono text-xs font-black text-zinc-500">#${idx + 1}</span><span class="text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</span>
+          ${m.isEliminated ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ff4d2d]/20 text-[#ff4d2d]">OUT</span>` : hasStarted ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${doneToday ? 'bg-[#ccff00]/15 text-[#ccff00]' : 'bg-zinc-800 text-zinc-400'}">${doneToday ? 'Day Done ✓' : `${m.todayLogged}/${activeChallengeDay} today`}</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300">In Lobby</span>`}</div>
+          <div class="text-[11px] text-zinc-400 mt-1 font-mono">Streak: ${m.streak}d · Days done: ${m.completedDays}/365</div></div>
+          <div class="text-right shrink-0"><div class="font-mono text-base font-black text-white">${m.totalReps.toLocaleString()}</div><div class="text-[10px] text-zinc-500 uppercase font-bold">total reps</div></div></div>`;
+      }).join('');
+
+      const totalDone = myStats.totalReps;
+      const pctDone = Math.min(100, (totalDone / TOTAL_YEAR_REPS) * 100);
+      document.getElementById('ms-total-done').textContent = totalDone.toLocaleString();
+      document.getElementById('ms-total-pct').textContent = `${pctDone.toFixed(1)}%`;
+      document.getElementById('ms-progress-bar').style.width = `${pctDone}%`;
+      document.getElementById('ms-days-done').textContent = `${myStats.completedDays} / 365`;
+      document.getElementById('ms-streak').textContent = `${myStats.streak} day${myStats.streak === 1 ? '' : 's'}`;
+      document.getElementById('ms-reps-left').textContent = Math.max(0, TOTAL_YEAR_REPS - totalDone).toLocaleString();
+      document.getElementById('ms-next-target').textContent = (MILESTONES.find(ms => totalDone < ms.reps) || MILESTONES[MILESTONES.length - 1]).reps.toLocaleString();
+
+      document.getElementById('milestones-list').innerHTML = MILESTONES.map(ms => {
+        const reached = totalDone >= ms.reps;
+        return `<div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${reached ? 'bg-[#ccff00]/10 border-[#ccff00]/35' : 'bg-[#121216] border-zinc-800/80'}">
+          <div><div class="flex items-center gap-2"><span class="font-mono text-xs font-black ${reached ? 'text-[#ccff00]' : 'text-zinc-400'}">Day ${ms.day}</span><span class="text-sm font-extrabold text-white">${escapeHtml(ms.title)}</span></div><p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(ms.desc)}</p></div>
+          <div class="text-right shrink-0"><div class="font-mono text-sm font-black ${reached ? 'text-[#ccff00]' : 'text-zinc-300'}">${ms.reps.toLocaleString()}</div><div class="text-[10px] font-bold uppercase ${reached ? 'text-[#ccff00]' : 'text-zinc-500'}">${reached ? 'Reached ✓' : 'Target'}</div></div></div>`;
+      }).join('');
+
+      renderChatFeed();
+    }
+
+    function copyStringToClipboard(str, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = str; document.body.appendChild(tempInput); tempInput.select();
+      try { document.execCommand('copy'); showToast(successMsg, "success"); } catch (e) { showToast("Could not copy automatically.", "warning"); }
+      document.body.removeChild(tempInput);
+    }
+
+    function buildInviteUrl(code) {
+      const origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : '';
+      const pathname = window.location.pathname || '/';
+      return `${origin}${pathname}?party=${encodeURIComponent(code)}`;
+    }
+
+    function copyInviteSummary() {
+      if (!state.partyCode) return;
+      const inviteUrl = buildInviteUrl(state.partyCode);
+      const partyTitle = (state.partyData && state.partyData.name) ? ` "${state.partyData.name}"` : '';
+      copyStringToClipboard(`Join${partyTitle} on The +1 Pushup Challenge! Code: ${state.partyCode} — ${inviteUrl}`, `Copied code ${state.partyCode} & invite link!`);
+    }
+
+    function showToast(msg, variant = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const border = variant === 'error' ? 'border-[#ff4d2d]/60' : variant === 'warning' ? 'border-amber-400/60' : 'border-zinc-700';
+      const dot = variant === 'error' ? 'bg-[#ff4d2d]' : variant === 'warning' ? 'bg-amber-400' : 'bg-[#ccff00]';
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#18181f]/95 backdrop-blur-md border ${border} shadow-2xl text-xs font-bold text-white animate-pop`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 250); }, 2800);
+    }
+
+    function escapeHtml(val) {
+      return val === null || val === undefined ? '' : String(val).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function bindEventListeners() {
+      const byId = (id) => document.getElementById(id);
+      const on = (id, ev, fn) => {
+        const el = byId(id);
+        if (el) el.addEventListener(ev, fn);
+      };
+
+      on('modal-overlay', 'click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+      on('btn-modal-close', 'click', closeModal);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isModalOpen()) closeModal(); });
+      on('btn-header-rules', 'click', showRulesModal);
+      on('btn-header-leave', 'click', openLeavePartyModal);
+      on('input-display-name', 'input', () => validateLiveNameInput('input-display-name', 'error-display-name', false));
+      on('input-party-name', 'input', () => validateLiveNameInput('input-party-name', 'error-party-name', true));
+      on('input-start-date', 'change', handleStartDateChange);
+      on('btn-create-party', 'click', handleCreateParty);
+      on('btn-join-party', 'click', handleJoinParty);
+      on('btn-banner-joined', 'click', openJoinedMembersModal);
+      on('btn-share-invite', 'click', copyInviteSummary);
+      on('btn-waiting-invite', 'click', copyInviteSummary);
+      on('btn-waiting-joined', 'click', openJoinedMembersModal);
+      ['tracker', 'chat', 'leaderboard', 'milestones'].forEach(t => on(`tab-btn-${t}`, 'click', () => switchTab(t)));
+      on('btn-jump-today', 'click', jumpToToday);
+      on('btn-prev-day', 'click', () => changeSelectedDay(-1));
+      on('btn-next-day', 'click', () => changeSelectedDay(1));
+      on('btn-buy-back', 'click', reviveSelfPrompt);
+      document.querySelectorAll('.btn-add-reps').forEach(btn => btn.addEventListener('click', () => addReps(Number(btn.getAttribute('data-add-reps') || 1))));
+      on('btn-complete-day', 'click', completeRemainingReps);
+      on('btn-reset-day', 'click', resetDayReps);
+      on('chat-message-form', 'submit', handleSendChatMessage);
+    }
+
+    function startWhenReady() {
+      const run = () => {
+        try {
+          bindEventListeners();
+          initApp();
+        } catch (bootErr) {
+          console.warn("Boot fallback:", bootErr);
+          const l = document.getElementById('view-loading');
+          const b = document.getElementById('view-lobby');
+          if (l) l.classList.add('hidden');
+          if (b) b.classList.remove('hidden');
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run, { once: true });
+      } else {
+        run();
+      }
+    }
+
+    startWhenReady();
+  </script>
+</body>
+</html>
